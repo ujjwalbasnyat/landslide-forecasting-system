@@ -1,13 +1,14 @@
 from twilio.rest import Client
+from dotenv import load_dotenv
+import os
 
-# Twilio credentials
-ACCOUNT_SID = "ACb13611ec3ed9ea1a44f954200f7afd58"
-AUTH_TOKEN = "78e87796fbc6553a3912a069cfce1411"
-TWILIO_PHONE_NUMBER = "+12543212330"  # Replace with your Twilio number
 
+account_id = os.getenv("ACCOUNT_SID")
+auth_token = os.getenv('AUTH_TOKEN')
+twilio_phone_number = os.getenv('TWILIO_PHONE_NUMBER')
 
 # Initialize Twilio client
-client = Client(ACCOUNT_SID, AUTH_TOKEN)
+client = Client(account_id, auth_token)
 
 
 def send_bulk_sms(numbers: list[str], message: str):
@@ -17,7 +18,7 @@ def send_bulk_sms(numbers: list[str], message: str):
                 number = '+' + number  # Ensure E.164 format
             response = client.messages.create(
                 body=message,
-                from_=TWILIO_PHONE_NUMBER,
+                from_=twilio_phone_number,
                 to=number
             )
             print(f"✅ SMS sent to {number} | SID: {response.sid}")
